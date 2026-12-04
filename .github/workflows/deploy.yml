@@ -1,4 +1,4 @@
-name: Build and Deploy PGFinder
+name: PGFinder Deploy
 on:
   push:
     branches: [main]
@@ -12,10 +12,13 @@ jobs:
         with:
           python-version: '3.11'
       - run: python build.py
+      - run: bash .github/scripts/create-site.sh
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
       - uses: nwtgck/actions-netlify@v3.0
         with:
           publish-dir: './dist'
           production-deploy: true
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_SITE_ID: ${{ env.NETLIFY_SITE_ID }}
