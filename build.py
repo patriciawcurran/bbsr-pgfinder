@@ -351,7 +351,7 @@ def owner_card(locality, inquiries, svc):
 # ----------------------------------------------------------------- LOAD DATA
 def load_rows():
     rows, seen = [], set()
-    with open("data.csv", mode="r", encoding="utf-8") as f:
+    with open("data.csv", mode="r", encoding="utf-8-sig", newline="") as f:
         for raw in csv.DictReader(f):
             r = {k: (v or "").strip() for k, v in raw.items() if k}
             slug = slugify(r.get("slug", ""))
